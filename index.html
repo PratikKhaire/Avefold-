@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3F4F8">
+<title>Pratik Khaire · Profile</title>
+<script>
+try {
+  const savedTheme = localStorage.getItem('profile-theme');
+  document.documentElement.dataset.theme = savedTheme === 'dark' || savedTheme === 'light'
+    ? savedTheme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+} catch {
+  document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#F3F4F8;--surface:#fff;--ink:#23272e;--muted:#69717c;--teal:#2F6F6A;--pale:#E6F0EF;--line:#e6e9ed;--shadow:0 5px 18px rgba(35,44,62,.065)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#171b22;--surface:#242a33;--ink:#f1f3f6;--muted:#b3bcc8;--teal:#84c9c1;--pale:#304743;--line:#39434e;--shadow:0 5px 18px rgba(0,0,0,.2)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+svg{display:block;width:24px;height:24px;flex-shrink:0;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.shell{width:100%;max-width:468px;margin:0 auto;padding:24px 24px 112px}
+.topbar,.brand,.profile-bottom,.tile-top,.nav,.nav button{display:flex;align-items:center}
+.topbar,.profile-bottom,.tile-top{justify-content:space-between}
+.brand{gap:8px;font-size:17px;font-weight:600;letter-spacing:-.3px;color:var(--ink)}
+.monogram{width:32px;height:32px;border-radius:9px;background:var(--teal);color:white;display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-size:14px;font-weight:600;letter-spacing:0}
+.bell{height:48px;width:48px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;position:relative}
+.dot{position:absolute;top:10px;right:10px;width:9px;height:9px;border-radius:50%;background:#3A7D5C;border:2px solid var(--surface);box-sizing:content-box}
+.greeting{text-align:center;padding:32px 0 24px}
+.greeting-time{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:500;color:var(--muted)}
+.greeting .sun{width:18px;height:18px;margin:0}
+.greeting h1{font-size:36px;font-weight:600;letter-spacing:-1px;line-height:1.1;margin:6px 0 0}
+.greeting .date{margin-top:8px}
+.sun{width:32px;height:32px;color:#e99836;margin:0 auto 8px}
+h1{font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:600;letter-spacing:-.8px;line-height:1.2;margin:0 0 8px}
+.date,.muted{color:var(--muted);font-size:14px;line-height:1.45}
+.profile{padding:24px;background:var(--surface);border-radius:24px;box-shadow:var(--shadow);width:100%;text-align:left;display:block}
+.profile-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.avatar{width:96px;height:96px;border:5px solid var(--pale);border-radius:50%;background:linear-gradient(145deg,#dcece9,#b9d6d0);color:#315e59;display:grid;place-items:center;font-size:30px;font-weight:600;letter-spacing:-2px}
+.experience{width:96px;height:96px;position:relative;display:grid;place-items:center}
+.experience svg{position:absolute;inset:0;width:96px;height:96px;stroke:none}
+.ring-label{text-align:center;line-height:1.05;font-size:25px;font-weight:700;letter-spacing:-1px}
+.ring-label small{display:block;font-size:10px;letter-spacing:1px;color:#e77b32;margin-top:4px}
+.name{font-size:22px;font-weight:600;letter-spacing:-.7px;margin-bottom:3px}
+.chev{width:19px;height:19px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.tile{min-width:0;min-height:176px;border-radius:24px;padding:16px;background:var(--surface);box-shadow:var(--shadow);text-align:left;display:flex;flex-direction:column;align-items:flex-start}
+.tile-top{width:100%;margin-bottom:16px;align-items:flex-start}
+.iconbox{width:56px;height:56px;border-radius:16px;background:var(--pale);color:var(--teal);display:grid;place-items:center;flex-shrink:0}
+.tile-title{font-size:20px;font-weight:600;letter-spacing:-.65px;line-height:1.2;display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.chip-muted{background:var(--line);color:var(--muted)}
+.skill-group{padding:16px 0;border-bottom:1px solid var(--line)}
+.skill-group:last-child{border-bottom:0}
+.skill-group strong{display:block;color:var(--ink);font-size:16px;font-weight:600;margin-bottom:8px}
+.skill-group .chips{gap:8px;margin:0}
+.skill-group .chip{font-size:12px;padding:4px 8px}
+.count{font-size:11px;letter-spacing:0;line-height:20px;min-width:20px;text-align:center;border-radius:12px;background:#eee6ff;color:#6741a5}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.chip{background:var(--pale);color:var(--teal);border-radius:8px;padding:4px 6px;font-size:10px;font-weight:600;line-height:1.3}
+.nav{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 48px);max-width:420px;background:var(--surface);border-radius:24px;box-shadow:0 5px 24px rgba(35,44,62,.13);padding:8px;z-index:2;justify-content:space-around}
+.nav button{flex:1;min-width:0;flex-direction:column;gap:8px;color:var(--muted);font-size:11px;font-weight:500;padding:8px 0;border-radius:16px}
+.nav button[aria-current="page"]{color:var(--teal);font-weight:700}
+.nav svg{width:22px;height:22px}
+ .app-frame{position:relative;min-height:100dvh}
+.sheet-layer{position:fixed;inset:0;z-index:5;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;pointer-events:none;transition:visibility 0s linear 260ms}
+.sheet-layer.is-open{visibility:visible;pointer-events:auto;transition-delay:0s}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(20,28,35,.48);opacity:0;transition:opacity 260ms ease-out}
+.is-open .sheet-backdrop{opacity:1}
+.sheet{position:relative;width:100%;max-height:85%;background:var(--surface);color:var(--ink);border-radius:28px 28px 0 0;transform:translateY(100%);transition:transform 260ms ease-out;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(20,28,35,.12);outline:none}
+.is-open .sheet{transform:translateY(0)}
+.grab-area{padding:16px 0 8px;display:grid;place-items:center;touch-action:none;cursor:grab;flex-shrink:0}
+.grab-handle{width:40px;height:5px;border-radius:999px;background:#aab1ba}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px 16px}
+.sheet-head h2{font-size:22px;margin:0}
+.close{padding:8px;border-radius:50%;background:var(--pale);color:var(--teal)}
+.sheet-body{overflow-y:auto;padding:0 24px 24px;color:var(--muted);font-size:15px;line-height:1.5}
+.sheet-body p{margin:0 0 12px}
+.detail-row{padding:16px 0;border-bottom:1px solid var(--line)}
+.detail-row:last-child{border-bottom:0}
+.detail-row strong{display:block;color:var(--ink);font-size:16px;font-weight:600}
+.detail-row p{margin:3px 0 0}
+.sheet-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.action{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--pale);color:var(--teal);border-radius:12px;padding:8px 16px;font-size:14px;font-weight:600}
+.action:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.email-address{overflow-wrap:anywhere;color:var(--ink)}
+.toast{position:fixed;z-index:7;bottom:24px;left:50%;transform:translateX(-50%);background:#2F6F6A;color:white;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:var(--shadow);pointer-events:none}
+body.sheet-open{overflow:hidden}
+ .moon{display:none;color:#a7b9ef}
+:root[data-theme="dark"] .sun{display:none}
+:root[data-theme="dark"] .moon{display:block}
+.progress-ring{stroke-dasharray:80 100;stroke-dashoffset:0;transform:rotate(126deg);transform-origin:48px 48px}
+.nav button{position:relative;padding-bottom:16px}
+.nav button[aria-current="page"]::after{content:"";position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--teal)}
+.tile:hover,.profile:hover,.bell:hover{filter:brightness(.98)}
+@media (width > 600px){
+  body{display:grid;place-items:center;min-height:100dvh;background:#E9EBF0}
+  :root[data-theme="dark"] body{background:#0B0D11}
+  .app-frame{position:relative;min-height:0;width:430px;height:880px;max-height:calc(100dvh - 32px);border:8px solid #FFFFFF;border-radius:44px;background:var(--bg);overflow:hidden;box-shadow:0 30px 80px rgba(20,30,50,.18)}
+  :root[data-theme="dark"] .app-frame{border-color:#1E232B}
+  .app-frame::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:6px;border-radius:999px;background:#D5D9E0;z-index:3;pointer-events:none}
+  .app-scroll{height:calc(100% - 112px);overflow-y:auto;scrollbar-width:none}
+  .app-scroll::-webkit-scrollbar{display:none}
+  .shell{padding:32px 24px 24px}
+  .nav{position:absolute}
+  .sheet-layer,.toast{position:absolute}
+  .sheet-open .app-scroll{overflow:hidden}
+}
+@media(max-width:340px){.shell{padding-left:16px;padding-right:16px}.grid{gap:16px}.tile{padding:16px}.tile-title{font-size:18px}.profile{padding:24px}}
+@media(prefers-reduced-motion:no-preference){
+  body,.app-frame,.profile,.tile,.bell,.nav,.nav button,.sheet,.action,.iconbox,.chip,.close,.avatar,.count,.dot,.chev,.muted,.date,.ring-label,.brand,.greeting,h1{
+    transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease,box-shadow 200ms ease;
+  }
+  .tile,.profile,.nav button{transition:transform 160ms ease,background-color 200ms ease,color 200ms ease,box-shadow 200ms ease}
+  .chev{transition:transform 160ms ease,color 200ms ease}
+  .tile:active,.profile:active,.nav button:active{transform:scale(.97)}
+  @media(hover:hover){
+    .tile:hover,.profile:hover,.nav button:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(35,44,62,.14)}
+    .tile:hover .chev,.profile:hover .chev{transform:translateX(3px)}
+    .tile:active,.profile:active,.nav button:active{transform:scale(.97)}
+  }
+  .progress-ring{animation:ring-fill 700ms ease-out both}
+  .count{animation:badge-pop 420ms 100ms ease-out both}
+  .dot{animation:bell-pulse 3s ease-in-out infinite}
+  @keyframes ring-fill{from{stroke-dashoffset:80}to{stroke-dashoffset:0}}
+  @keyframes badge-pop{0%{transform:scale(.6);opacity:0}65%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+  @keyframes bell-pulse{0%,75%,100%{box-shadow:0 0 0 0 rgba(58,125,92,0)}85%{box-shadow:0 0 0 4px rgba(58,125,92,.22)}}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="bell-icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
+<symbol id="moon-icon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></symbol>
+<symbol id="brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v3h4v-3"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+<symbol id="toggle" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><circle cx="15.5" cy="12" r="3"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H5V10m4 10v-7h6v7"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<div class="app-frame">
+<div class="app-scroll">
+<main class="shell">
+<header class="topbar">
+<div class="brand"><span class="monogram" aria-hidden="true">PK</span>Pratik Khaire</div>
+<button class="bell" id="notifications" aria-label="Notifications"><svg aria-hidden="true"><use href="#bell-icon"/></svg><span class="dot"></span></button>
+</header>
+<section class="greeting">
+<div class="greeting-time">
+<svg class="sun" aria-hidden="true"><use href="#sun-icon"/></svg>
+<svg class="sun moon" aria-hidden="true"><use href="#moon-icon"/></svg>
+<span id="greeting">Good afternoon</span>
+</div>
+<h1>I'm Pratik</h1>
+<div class="date" id="date"></div>
+</section>
+<button class="profile" data-panel="profile" aria-label="View Pratik Khaire's profile">
+<div class="profile-top">
+<div class="avatar" aria-hidden="true">PK</div>
+<div class="experience" aria-label="3 plus years of experience">
+<svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#F26B3A"/><stop offset=".5" stop-color="#F5C04A"/><stop offset="1" stop-color="#4FC3B5"/></linearGradient></defs><circle class="progress-ring" pathLength="100" cx="48" cy="48" r="42" fill="none" stroke="url(#ring-gradient)" stroke-width="6" stroke-linecap="round"/></svg>
+<div class="ring-label"><span id="years">3</span>+<small>YRS</small></div>
+</div>
+</div>
+<div class="profile-bottom"><div><div class="name">Pratik Khaire</div><div class="muted">Software Engineer · Frontend &amp; Full-stack</div></div><svg class="chev" aria-hidden="true"><use href="#right"/></svg></div>
+</button>
+<section class="grid" aria-label="Profile sections">
+<button class="tile" data-panel="skills"><div class="tile-top"><span class="iconbox"><svg aria-hidden="true"><use href="#code"/></svg></span><svg class="chev" aria-hidden="true"><use href="#right"/></svg></div><span class="tile-title">Skills <span class="count">23</span></span><span class="chips"><span class="chip">React / Next.js</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip chip-muted">+20</span></span></button>
+<button class="tile" data-panel="projects"><div class="tile-top"><span class="iconbox"><svg aria-hidden="true"><use href="#brief"/></svg></span><svg class="chev" aria-hidden="true"><use href="#right"/></svg></div><span class="tile-title">Projects</span><span class="muted">Tickline, Volt, Document Management System</span></button>
+<button class="tile" data-panel="contact"><div class="tile-top"><span class="iconbox"><svg aria-hidden="true"><use href="#mail"/></svg></span><svg class="chev" aria-hidden="true"><use href="#right"/></svg></div><span class="tile-title">Hire me</span><span class="muted">Open to software engineering roles</span></button>
+<button class="tile" id="theme"><div class="tile-top"><span class="iconbox"><svg aria-hidden="true"><use href="#toggle"/></svg></span><svg class="chev" aria-hidden="true"><use href="#right"/></svg></div><span class="tile-title">Theme</span><span class="muted">Switch light / dark</span></button>
+</section>
+</main>
+</div>
+<nav class="nav" aria-label="Main navigation">
+<button data-panel="home" aria-current="page"><svg aria-hidden="true"><use href="#home"/></svg>Home</button>
+<button data-panel="skills"><svg aria-hidden="true"><use href="#code"/></svg>Skills</button>
+<button data-panel="projects"><svg aria-hidden="true"><use href="#brief"/></svg>Projects</button>
+<button data-panel="contact"><svg aria-hidden="true"><use href="#mail"/></svg>Contact</button>
+</nav>
+<div class="sheet-layer" id="sheet-layer" aria-hidden="true">
+<div class="sheet-backdrop"></div>
+<section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+<div class="grab-area" aria-hidden="true"><span class="grab-handle"></span></div>
+<div class="sheet-head"><h2 id="sheet-title"></h2><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+<div class="sheet-body" id="sheet-body"></div>
+</section>
+</div>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+</div>
+<script>
+function updateGreeting(){
+  const now = new Date();
+  const hour = now.getHours();
+  const period = hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening';
+  document.getElementById('greeting').textContent = 'Good ' + period;
+  document.getElementById('date').textContent = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric'}).format(now);
+}
+updateGreeting();
+setInterval(updateGreeting,60000);
+const root = document.documentElement;
+const colorPreference = matchMedia('(prefers-color-scheme: dark)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let themeIsSaved = false;
+try { themeIsSaved = ['light','dark'].includes(localStorage.getItem('profile-theme')); } catch {}
+colorPreference.addEventListener('change',event=>{
+  if(!themeIsSaved) root.dataset.theme = event.matches ? 'dark' : 'light';
+});
+const years = document.getElementById('years');
+if(!reducedMotion.matches){
+  years.textContent = '0';
+  let start;
+  function countYears(time){
+    if(reducedMotion.matches){years.textContent = '3';return;}
+    if(start === undefined) start = time;
+    const progress = Math.min((time-start)/700,1);
+    years.textContent = Math.round(progress*3);
+    if(progress < 1) requestAnimationFrame(countYears);
+  }
+  requestAnimationFrame(countYears);
+}
+const themeButton = document.getElementById('theme');
+function updateThemeLabel(){ themeButton.setAttribute('aria-label','Switch to ' + (root.dataset.theme === 'dark' ? 'light' : 'dark') + ' theme'); }
+updateThemeLabel();
+themeButton.addEventListener('click',()=>{
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  themeIsSaved = true;
+  try { localStorage.setItem('profile-theme',root.dataset.theme); } catch {}
+  updateThemeLabel();
+});
+const panels = {
+  profile:['Pratik Khaire',`<p>Software Engineer · Frontend &amp; Full-stack</p>
+    <p>3+ years building production web apps</p>
+    <p>Most recently founding frontend engineer at 100x.bot (YC-backed)</p>`],
+  skills:['Skills',`<div class="skill-group"><strong>Languages</strong><div class="chips"><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip">HTML5</span><span class="chip">CSS3</span></div></div>
+    <div class="skill-group"><strong>Frontend</strong><div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Redux Toolkit</span><span class="chip">Tailwind CSS</span><span class="chip">shadcn/ui</span><span class="chip">Framer Motion</span><span class="chip">GSAP</span></div></div>
+    <div class="skill-group"><strong>Backend</strong><div class="chips"><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">REST APIs</span><span class="chip">WebSockets</span><span class="chip">Kafka</span></div></div>
+    <div class="skill-group"><strong>Databases</strong><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">TimescaleDB</span><span class="chip">MongoDB</span></div></div>
+    <div class="skill-group"><strong>DevOps &amp; Tools</strong><div class="chips"><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Vercel</span><span class="chip">Git</span><span class="chip">Postman</span><span class="chip">Figma</span></div></div>`],
+  projects:['Projects',`<div class="sheet-actions"><a class="action" href="https://www.pratikkk.in" target="_blank" rel="noopener noreferrer">Portfolio ↗</a></div>
+    <div class="detail-row"><strong>Tickline</strong><p>Paper-trading platform: Node.js order engine, live prices over WebSockets and Kafka, PostgreSQL/TimescaleDB, Next.js live charts.</p>
+    <div class="sheet-actions"><a class="action" href="https://trade.pratikkk.in" target="_blank" rel="noopener noreferrer">Live ↗</a><a class="action" href="https://github.com/PratikKhaire/TICKLINE" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
+    <div class="detail-row"><strong>Volt</strong><p>Event ticketing site with animated flows and page transitions (React, GSAP, Framer Motion). Design and frontend.</p>
+    <div class="sheet-actions"><a class="action" href="https://crowdvolt.pratikkk.in" target="_blank" rel="noopener noreferrer">Live ↗</a></div></div>
+    <div class="detail-row"><strong>Document Management System</strong><p>Document workflow app on Next.js, MongoDB and Clerk with login and role-based access control.</p>
+    <div class="sheet-actions"><a class="action" href="https://slooze.pratikkk.in" target="_blank" rel="noopener noreferrer">Live ↗</a></div></div>
+    `],
+  contact:['Contact',`<p>Pune, India · available immediately</p><p class="email-address">pratik.shekhar.khaire@gmail.com</p>
+    <div class="sheet-actions"><button class="action" id="copy-email">Copy email</button>
+    <a class="action" href="https://www.linkedin.com/in/pratikkhaire" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a class="action" href="https://github.com/PratikKhaire" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>`],
+  notifications:['Notifications','<p>Open to software engineering roles · available immediately</p>']
+};
+const layer = document.getElementById('sheet-layer');
+const sheet = layer.querySelector('.sheet');
+const scrollArea = document.querySelector('.app-scroll');
+const nav = document.querySelector('.nav');
+const toast = document.querySelector('.toast');
+let opener = null;
+let isOpen = false;
+let toastTimer;
+let closeTimer;
+function showToast(message){
+  clearTimeout(toastTimer);
+  toast.textContent = message;
+  toast.hidden = false;
+  toastTimer = setTimeout(()=>{toast.hidden = true;},2000);
+}
+function openPanel(panel, trigger){
+  if(panel === 'home'){
+    const scroller = window.matchMedia('(width > 600px)').matches ? scrollArea : window;
+    scroller.scrollTo({top:0,behavior:reducedMotion.matches ? 'auto' : 'smooth'});
+    return;
+  }
+  if(!panels[panel]) return;
+  clearTimeout(closeTimer);
+  opener = trigger || document.activeElement;
+  document.getElementById('sheet-title').textContent = panels[panel][0];
+  document.getElementById('sheet-body').innerHTML = panels[panel][1];
+  document.getElementById('sheet-body').scrollTop = 0;
+  scrollArea.inert = true;
+  nav.inert = true;
+  document.body.classList.add('sheet-open');
+  layer.setAttribute('aria-hidden','false');
+  layer.classList.add('is-open');
+  isOpen = true;
+  sheet.querySelector('.close').focus();
+  if(panel === 'contact'){
+    document.getElementById('copy-email').addEventListener('click',async()=>{
+      const email = 'pratik.shekhar.khaire@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast('Email copied');
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = email;
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        sheet.appendChild(field);
+        field.select();
+        const copied = document.execCommand('copy');
+        field.remove();
+        document.getElementById('copy-email').focus();
+        showToast(copied ? 'Email copied' : 'Could not copy email');
+      }
+    });
+  }
+}
+function closePanel(){
+  if(!isOpen) return;
+  isOpen = false;
+  layer.classList.remove('is-open');
+  scrollArea.inert = false;
+  nav.inert = false;
+  document.body.classList.remove('sheet-open');
+  if(opener && opener.isConnected) opener.focus();
+  layer.setAttribute('aria-hidden','true');
+  sheet.style.transform = '';
+  sheet.style.transition = '';
+  closeTimer = setTimeout(()=>{if(!isOpen) sheet.scrollTop = 0;},260);
+}
+document.querySelectorAll('[data-panel]').forEach(button=>button.addEventListener('click',()=>{
+  const panel = button.dataset.panel;
+  if(button.closest('.nav') || ['skills','projects','contact'].includes(panel)){
+    nav.querySelectorAll('[data-panel]').forEach(item=>{
+      if(item.dataset.panel === panel) item.setAttribute('aria-current','page');
+      else item.removeAttribute('aria-current');
+    });
+  }
+  openPanel(panel,button);
+}));
+document.getElementById('notifications').addEventListener('click',event=>{
+  openPanel('notifications',event.currentTarget);
+  document.querySelector('.dot').hidden = true;
+});
+layer.querySelector('.sheet-backdrop').addEventListener('click',closePanel);
+sheet.querySelector('.close').addEventListener('click',closePanel);
+document.addEventListener('keydown',event=>{
+  if(!isOpen) return;
+  if(event.key === 'Escape'){event.preventDefault();closePanel();return;}
+  if(event.key !== 'Tab') return;
+  const focusable = [...sheet.querySelectorAll('button:not([disabled]),a[href],input,textarea,[tabindex="0"]')];
+  const first = focusable[0], last = focusable[focusable.length-1];
+  if(!first){event.preventDefault();sheet.focus();return;}
+  if(event.shiftKey && (document.activeElement === first || !sheet.contains(document.activeElement))){
+    event.preventDefault();last.focus();
+  } else if(!event.shiftKey && (document.activeElement === last || !sheet.contains(document.activeElement))){
+    event.preventDefault();first.focus();
+  }
+});
+const handle = sheet.querySelector('.grab-area');
+let dragStart = null;
+handle.addEventListener('pointerdown',event=>{
+  if(!isOpen || event.button !== 0) return;
+  dragStart = event.clientY;
+  handle.setPointerCapture(event.pointerId);
+  sheet.style.transition = 'none';
+});
+handle.addEventListener('pointermove',event=>{
+  if(dragStart === null) return;
+  sheet.style.transform = 'translateY(' + Math.max(0,event.clientY-dragStart) + 'px)';
+});
+function finishDrag(event,cancelled){
+  if(dragStart === null) return;
+  const distance = event.clientY-dragStart;
+  dragStart = null;
+  sheet.style.transition = '';
+  if(!cancelled && distance > 80){
+    sheet.getBoundingClientRect();
+    closePanel();
+  } else {
+    sheet.style.transform = '';
+  }
+}
+handle.addEventListener('pointerup',event=>finishDrag(event,false));
+handle.addEventListener('pointercancel',event=>finishDrag(event,true));
+</script>
+</body>
+</html>
